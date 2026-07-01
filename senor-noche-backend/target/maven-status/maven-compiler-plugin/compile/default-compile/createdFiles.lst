@@ -1,0 +1,4 @@
+com\senornoche\config\CorsConfig.class
+com\senornoche\config\GlobalExceptionHandler$ErrorResponse.class
+com\senornoche\PosApplication.class
+com\senornoche\config\GlobalExceptionHandler.class

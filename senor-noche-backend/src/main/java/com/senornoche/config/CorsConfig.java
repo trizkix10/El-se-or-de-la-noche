@@ -1,0 +1,21 @@
+package com.senornoche.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        // Le decimos que aplique esto a TODAS las rutas (/**)
+        registry.addMapping("/**")
+            // Aquí ponemos los puertos exactos que usa tu Live Server
+            .allowedOrigins("http://127.0.0.1:5500", "http://localhost:5500") 
+            .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+            .allowedHeaders("*")
+            .allowCredentials(true)
+            .maxAge(3600);
+    }
+}
